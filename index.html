@@ -2157,6 +2157,19 @@ function setLang(l) {
     if (!v) return;
     if (v.includes('<')) el.innerHTML = v; else el.textContent = v;
   });
+  syncFipedash();
+}
+
+// FIPEdash embutido: segue o idioma e o tema do site
+const FIPEDASH = 'https://fipedash.mpp21.com';
+function fipedashQuery() { return `?lang=${lang}&tema=${typeof theme === 'undefined' ? 'dark' : theme}`; }
+function syncFipedash() {
+  const a = document.querySelector('.p4-frame-fullscreen');
+  if (a && a.href.startsWith(FIPEDASH)) a.href = FIPEDASH + '/' + fipedashQuery();
+  const f = document.querySelector('#p4 iframe.p4-iframe');
+  if (f && f.src && f.src.startsWith(FIPEDASH)) {
+    f.contentWindow.postMessage({fipedash: {lang, tema: typeof theme === 'undefined' ? 'dark' : theme}}, FIPEDASH);
+  }
 }
 
 // ── TEMA ──────────────────────────────────────────────────────
@@ -2201,6 +2214,7 @@ function toggleTheme() {
       overlay._switched = true;
       theme = nextLight ? 'light' : 'dark';
       document.body.classList.toggle('light', theme==='light');
+      syncFipedash();
     }
     if (t < 1) requestAnimationFrame(frame);
     else { document.body.style.filter=''; overlay._switched=false; }
@@ -2320,7 +2334,7 @@ function activateP4() {
   if (p4Activated) return;
   p4Activated = true;
   document.querySelectorAll('#p4 iframe[data-src]').forEach(f => {
-    f.src = f.dataset.src;
+    f.src = f.dataset.src.startsWith(FIPEDASH) ? f.dataset.src + fipedashQuery() : f.dataset.src;
   });
   const activeSlide = document.querySelector('.p4-slide.active');
   if (activeSlide) {
