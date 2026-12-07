@@ -1,0 +1,6 @@
+# não publicar no site (o Wrangler publica a pasta "." inteira, exceto o que está aqui)
+.assetsignore
+wrangler.jsonc
+README.md
+redesign
+.github
