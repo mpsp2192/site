@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--bg:#fff;--fg:#111;--mut:#444;--card:#f4f4f5;--card2:#fff;--line:rgba(0,0,0,.14);--acc:#e11d48}
@@ -16,11 +16,6 @@ html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font-family:'DM Sans',system-ui,sans-serif;line-height:1.4}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
-
-/* ── Intro "MP" ── */
-#intro{position:fixed;inset:0;z-index:100;background:#080808;transition:opacity .6s cubic-bezier(.4,0,.2,1);cursor:pointer}
-#intro svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
-#intro.ready svg{opacity:1}
 
 /* ── Home ── */
 #home{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:1.4rem 3rem 1.3rem;gap:1.2rem}
@@ -102,7 +97,7 @@ h1{font-weight:800;font-size:clamp(2.6rem,min(5.2vw,10vh),5rem);line-height:.98;
 .in{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms)}
 body.home-in .in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  .in,.item,.media img,.media iframe,.phone img,#intro,#intro svg{transition:none!important;transform:none!important}
+  .in,.item,.media img,.media iframe,.phone img{transition:none!important;transform:none!important}
   .avail i,.sk::after{animation:none!important}
 }
 
@@ -136,21 +131,6 @@ body.home-in .in{opacity:1;transform:none}
 </style>
 </head>
 <body>
-
-<!-- Intro: MP cortado pela linha, depois o zoom revela a home -->
-<div id="intro" aria-hidden="true">
-  <svg id="logo-svg" viewBox="-7 -50 700 320" fill="none" preserveAspectRatio="xMidYMid meet">
-    <defs>
-      <clipPath id="clip-top"><polygon points="0,0 700,0 700,175 0,135"/></clipPath>
-      <clipPath id="clip-bot"><polygon points="0,135 700,175 700,320 0,320"/></clipPath>
-    </defs>
-    <rect x="-9999" y="-9999" width="99999" height="99999" fill="#080808"/>
-    <g clip-path="url(#clip-top)"><text x="0" y="268" font-family="'Unbounded',sans-serif" font-weight="800" font-size="280" fill="rgba(232,228,220,.92)" letter-spacing="-12">MP</text></g>
-    <g clip-path="url(#clip-bot)"><text x="0" y="268" font-family="'Unbounded',sans-serif" font-weight="800" font-size="280" fill="rgba(232,228,220,.28)" letter-spacing="-12">MP</text></g>
-    <line x1="0" y1="135" x2="700" y2="175" stroke="rgba(232,228,220,.55)" stroke-width="1.5"/>
-    <text x="538" y="162" font-family="'DM Mono',monospace" font-size="13" fill="rgba(232,228,220,.22)" letter-spacing="6">SP</text>
-  </svg>
-</div>
 
 <main id="home">
   <header class="top in" style="--d:0">
@@ -220,41 +200,8 @@ function syncFipedash() {
 }
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 
-// ═════════════ Intro MP ═════════════
-const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const introEl = document.getElementById('intro'), svgEl = document.getElementById('logo-svg');
-const VB0 = {w: 700, h: 320}, ZX = 343, ZY = 110;
-const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
-function setVB(t) {
-  const e = ease(Math.max(0, Math.min(1, t)));
-  const w = VB0.w * (1 - e * .9999), h = VB0.h * (1 - e * .9999);
-  svgEl.setAttribute('viewBox', `${ZX - w/2} ${ZY - h/2} ${w} ${h}`);
-}
-let introDone = false, introTimer = null;
-function endIntro(skip) {
-  if (introDone) return;
-  introDone = true; clearTimeout(introTimer);
-  const finish = () => {
-    document.body.classList.add('home-in');
-    introEl.style.opacity = '0';
-    setTimeout(() => { introEl.style.display = 'none'; }, reduceMotion ? 20 : 650);
-  };
-  if (reduceMotion || skip) { finish(); return; }
-  const t0 = performance.now(), dur = 900;
-  (function tick(now) {
-    const p = Math.min((now - t0) / dur, 1);
-    setVB(p);
-    if (p < 1) requestAnimationFrame(tick); else finish();
-  })(t0);
-}
-function startIntro() {
-  if (introDone || introTimer) return;
-  introEl.classList.add('ready');
-  introTimer = setTimeout(() => endIntro(false), reduceMotion ? 600 : 1900);
-}
-['click', 'keydown', 'wheel', 'touchstart'].forEach(ev => window.addEventListener(ev, () => endIntro(true), {passive: true}));
-document.fonts.ready.then(startIntro);
-setTimeout(startIntro, 3000);   // a intro sempre termina, mesmo sem as fontes
+// Entrada direta: sem intro, a home aparece com a animação dos blocos
+requestAnimationFrame(() => document.body.classList.add('home-in'));
 
 // ═════════════ Vitrine ═════════════
 const ICON = {
@@ -279,8 +226,12 @@ const SCHEMA_PAINEL = `{
 }`;
 const SHOW = [
   {icon: 'site', label: {pt: 'Site', en: 'Site'}, items: [
-    {kind: 'shot', src: 'assets/site-home.webp', alt: {pt: 'Captura da home de mpp21.com', en: 'Screenshot of the mpp21.com home'},
-     title: 'mpp21.com', legend: {pt: 'este site: HTML, CSS e JavaScript puro, bilíngue e responsivo.', en: 'this site: plain HTML, CSS and JavaScript, bilingual and responsive.'}},
+    {kind: 'shot', src: 'assets/site-antigo-inicio.webp', pill: {pt: 'Início', en: 'Home'}, alt: {pt: 'Portfólio anterior: início', en: 'Previous portfolio: home'},
+     title: {pt: 'Portfólio em várias páginas', en: 'Multi-page portfolio'}, legend: {pt: 'abertura com o monograma animado · HTML, CSS e JavaScript puro, bilíngue, tema claro/escuro.', en: 'opening with the animated monogram · plain HTML, CSS and JavaScript, bilingual, light/dark theme.'}},
+    {kind: 'shot', src: 'assets/site-antigo-sobre.webp', pill: {pt: 'Sobre', en: 'About'}, alt: {pt: 'Portfólio anterior: sobre', en: 'Previous portfolio: about'},
+     title: {pt: 'Portfólio em várias páginas', en: 'Multi-page portfolio'}, legend: {pt: 'página de apresentação com habilidades · HTML, CSS e JavaScript puro, bilíngue, tema claro/escuro.', en: 'about page with skills · plain HTML, CSS and JavaScript, bilingual, light/dark theme.'}},
+    {kind: 'shot', src: 'assets/site-antigo-contato.webp', pill: {pt: 'Contato', en: 'Contact'}, alt: {pt: 'Portfólio anterior: contato', en: 'Previous portfolio: contact'},
+     title: {pt: 'Portfólio em várias páginas', en: 'Multi-page portfolio'}, legend: {pt: 'contato direto, sem formulário · HTML, CSS e JavaScript puro, bilíngue, tema claro/escuro.', en: 'direct contact, no form · plain HTML, CSS and JavaScript, bilingual, light/dark theme.'}},
   ]},
   {icon: 'api', label: {pt: 'API', en: 'API'}, items: [
     {kind: 'api', path: '/api/painel?tipo=roubo', pick: 'kpis', schema: SCHEMA_PAINEL, pill: {pt: 'Painel', en: 'Dashboard'},
