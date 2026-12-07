@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Marcos Pereira</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cstyle%3Etext%7Bfont-family%3Asystem-ui%2C-apple-system%2C%22Segoe%20UI%22%2Csans-serif%3Bfont-weight%3A900%3Bfont-size%3A64px%3Bfill%3A%23080808%7D%40media%20%28prefers-color-scheme%3Adark%29%7Btext%7Bfill%3A%23e8e4dc%7D%7D%3C/style%3E%3Ctext%20x%3D%2250%22%20y%3D%2272%22%20text-anchor%3D%22middle%22%20letter-spacing%3D%22-4%22%3EMP%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Unbounded:wght@200;800;900&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23111%22/%3E%3Csvg x=%2210%22 y=%2214%22 width=%2280%22 height=%2272%22 viewBox=%22358 180 810 648%22%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2272%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 d=%22M822 581H530C452 581 395 524 395 453C395 380 454 320 526 320C590 320 640 368 640 430V345C640 273 697 217 768 217C838 217 897 273 897 345V395C910 352 950 323 1000 323C1073 323 1132 382 1132 453C1132 524 1073 581 1000 581H952V792%22/%3E%3C/svg%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Unbounded:wght@200;800;900&family=DM+Mono:wght@300;400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 #dots{position:fixed;right:1.8rem;top:2.4rem;z-index:7500;display:flex;flex-direction:column;gap:.65rem;}
@@ -97,11 +97,6 @@ background-size:180px;mix-blend-mode:overlay;}
 /* ── LIGHT MODE ───────────────────────────────────────────── */
 body.light{background:#fff;color:#000;}
 body.light #p2{background:#fff;}
-body.light svg#logo-svg rect{fill:#fff;}
-body.light .mp-top text{fill:#000;}
-body.light .mp-bot text{fill:rgba(0,0,0,.25);}
-body.light .diag-line{stroke:rgba(0,0,0,.4);}
-body.light .sp-tag{fill:rgba(0,0,0,.22);}
 body.light .nav-name{color:rgba(0,0,0,.82)!important;}
 body.light .nav-sub{color:rgba(0,0,0,.4)!important;}
 body.light .nav-right a{color:rgba(0,0,0,.3);}
@@ -824,7 +819,7 @@ body.light .p5-sig{ color:rgba(0,0,0,.05); }
     background: #080808;
   }
   #grain, #dots, .nav-logo, .nav-right,
-  #p1, #p2, #p3, #p4, #p5 { display: none !important; }
+  #p2, #p3, #p4, #p5 { display: none !important; }
 
   .m-shell {
     display: block;
@@ -1253,6 +1248,129 @@ body.light .p5-sig{ color:rgba(0,0,0,.05); }
 
 }
 
+/* ══ HOME · LAYOUT L ═══════════════════════════════════════ */
+#ph{--bg:#080808;--fg:#f1eee8;--mut:rgba(241,238,232,.68);--card:#151515;--card2:#1d1d1d;--line:rgba(241,238,232,.16);--acc:#e11d48;
+  position:fixed;inset:0;z-index:1;background:var(--bg);color:var(--fg);font-family:'DM Sans',system-ui,sans-serif;
+  padding:7rem 7.8rem 1.3rem 3.5rem;opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .6s cubic-bezier(.4,0,.2,1),visibility 0s linear .6s;}
+#ph.visible{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .6s cubic-bezier(.4,0,.2,1),visibility 0s linear 0s;}
+body.light #ph{--bg:#fff;--fg:#111;--mut:#444;--card:#f4f4f5;--card2:#fff;--line:rgba(0,0,0,.12);}
+#ph a{color:inherit}
+#ph :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
+.ph-top{position:absolute;top:2.15rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;font-size:.86rem;color:var(--mut);white-space:nowrap}
+.ph-avail{display:inline-flex;align-items:center;gap:.5rem}
+.ph-avail i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:ph-pulse 2.4s infinite}
+@keyframes ph-pulse{70%{box-shadow:0 0 0 8px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.ph-lang{display:none;font:inherit;font-weight:700;background:none;border:0;color:var(--fg);cursor:pointer;padding:.2rem .3rem}
+.ph-grid{height:100%;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.62fr);gap:clamp(1.5rem,3vw,3rem);min-height:0}
+.ph-left{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;min-height:0}
+.ph-h1{font-weight:800;font-size:clamp(2.4rem,min(4.8vw,9vh),4.9rem);line-height:1;letter-spacing:-.045em}
+.ph-lead{margin-top:clamp(.7rem,2.4vh,1.5rem);font-size:clamp(.98rem,min(1.45vw,2.5vh),1.25rem);line-height:1.5;color:var(--mut);max-width:30rem}
+.ph-cta{display:flex;flex-direction:column;gap:.6rem;max-width:28rem}
+.ph-wa{display:flex;justify-content:space-between;align-items:center;background:var(--acc);color:#fff!important;text-decoration:none;border-radius:16px;padding:clamp(.9rem,2.6vh,1.25rem) 1.5rem;font-size:1.1rem;font-weight:700;transition:transform .2s,filter .2s}
+.ph-wa:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.ph-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.ph-links a{text-align:center;text-decoration:none;font-size:.93rem;font-weight:500;border:1.5px solid var(--fg);border-radius:14px;padding:.72rem .4rem;transition:background .2s,color .2s}
+.ph-links a:hover{background:var(--fg);color:var(--bg)!important}
+.ph-cv{font-size:.8rem;color:var(--mut)}
+.ph-cv a{text-underline-offset:3px}
+.ph-show{background:var(--card);border-radius:24px;padding:.8rem;display:flex;flex-direction:column;gap:.7rem;min-height:0;min-width:0}
+.ph-tabs{display:flex;gap:4px;background:var(--card2);border-radius:999px;padding:4px;overflow-x:auto;scrollbar-width:none;flex:none}
+.ph-tabs::-webkit-scrollbar{display:none}
+.ph-tab{font:inherit;font-size:.9rem;font-weight:700;border:0;border-radius:999px;padding:.55rem .9rem;cursor:pointer;background:transparent;color:var(--mut);display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap;transition:background .25s,color .25s}
+.ph-tab:hover{color:var(--fg);background:rgba(127,127,127,.12)}
+.ph-tab svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ph-tab b{font-size:.68rem;min-width:1.25rem;height:1.25rem;line-height:1.25rem;text-align:center;border-radius:999px;background:rgba(127,127,127,.22);font-weight:700}
+.ph-tab[aria-selected=true]{background:var(--fg);color:var(--bg)}
+.ph-tab[aria-selected=true] b{background:var(--acc);color:#fff}
+.ph-panel{flex:1;min-height:0;position:relative;border-radius:16px;overflow:hidden}
+.ph-item{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .35s,transform .35s,visibility 0s linear .35s}
+.ph-item.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .35s,visibility 0s}
+.ph-media{width:100%;height:100%;position:relative;border-radius:16px;overflow:hidden;background:var(--card2)}
+.ph-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;opacity:0;transition:opacity .4s}
+.ph-media img.ok{opacity:1}
+.ph-media.shot img{object-fit:cover;object-position:top left;box-shadow:none}
+.ph-media iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .4s;background:#fff}
+.ph-media iframe.ok{opacity:1}
+.sk{position:relative}
+.sk::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(100deg,transparent 20%,rgba(127,127,127,.22) 50%,transparent 80%) var(--card2);background-size:220% 100%;animation:ph-sk 1.3s linear infinite}
+@keyframes ph-sk{from{background-position:120% 0}to{background-position:-120% 0}}
+.ph-phones{display:flex;gap:clamp(.6rem,1.6vw,1.4rem);align-items:center;justify-content:center;height:100%;width:100%;padding:.6rem;background:linear-gradient(160deg,#ede9fe,#e0e7ff);border-radius:16px}
+.ph-phone{height:100%;max-height:100%;aspect-ratio:780/1688;border:5px solid #16161d;border-radius:26px;overflow:hidden;position:relative;background:#fff;box-shadow:0 14px 30px rgba(20,20,60,.25);flex:none}
+.ph-phone img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}
+.ph-phone img.ok{opacity:1}
+.ph-card{width:100%;height:100%;background:var(--card2);border-radius:16px;padding:clamp(1rem,3vh,2rem);display:flex;flex-direction:column;justify-content:flex-end;gap:.7rem}
+.ph-card h3{font-size:clamp(1.5rem,5vh,2.4rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.ph-card p{color:var(--mut);font-size:clamp(.9rem,2.3vh,1.1rem);line-height:1.5;max-width:34rem}
+.ph-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.ph-tags span,.ph-soon{font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:.22rem .65rem;color:var(--mut)}
+.ph-soon{align-self:flex-start;color:var(--acc);border-color:var(--acc)}
+.ph-api{width:100%;height:100%;background:#0e1116;color:#d6dde8;border-radius:16px;padding:clamp(.8rem,2.5vh,1.4rem);font:.8rem/1.55 'DM Mono',ui-monospace,monospace;overflow:auto;position:relative;display:flex;flex-direction:column;gap:.7rem}
+.ph-api .req{color:#fff;word-break:break-all}.ph-api .req b{color:#7dd3a8}
+.ph-api pre{margin:0;white-space:pre-wrap;word-break:break-word;flex:1;min-height:3.5rem;position:relative}
+.ph-api small{color:#8b95a7;font-size:.72rem;line-height:1.5}
+.ph-api.sk pre{color:transparent}
+.ph-api.sk::after{background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.1) 50%,transparent 80%) #0e1116;background-size:220% 100%}
+.ph-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .9rem;flex:none;font-size:.9rem;color:var(--mut)}
+.ph-cap b{color:var(--fg)}
+.ph-pills{display:flex;gap:.35rem;flex-wrap:wrap}
+.ph-pill{font:inherit;font-size:.74rem;font-weight:700;border:1px solid var(--line);background:transparent;color:var(--mut);border-radius:999px;padding:.22rem .7rem;cursor:pointer;transition:all .2s}
+.ph-pill[aria-current=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ph-pill:hover{border-color:var(--fg)}
+.ph-open{font-weight:700;text-decoration:none;white-space:nowrap}
+.ph-open:hover{color:var(--acc)}
+.ph-note{font-size:.72rem;color:var(--mut);opacity:.85}
+/* entrada dos blocos */
+.ph-in{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+body.home-in .ph-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .ph-in,.ph-item,.ph-media img,.ph-media iframe{transition:none!important;transform:none!important}
+  .ph-avail i,.sk::after{animation:none!important}
+  .ph-wa{transition:none}
+}
+/* telas baixas (notebook com barra do navegador) */
+@media (max-height:700px) and (min-width:769px){
+  #ph{padding-top:6.2rem;padding-bottom:1rem}
+  .ph-links a{padding:.55rem .3rem}
+  .ph-tab{padding:.45rem .8rem}
+}
+@media (max-width:1100px) and (min-width:769px){
+  #ph{padding-right:6.6rem;padding-left:2rem}
+  .ph-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+  .ph-tab span{display:none}.ph-tab[aria-selected=true] span{display:inline}
+}
+/* logo no topo */
+.nav-logo{align-items:center}
+.logo-mark{width:2.1rem;height:auto;flex:none;display:block}
+.logo-mark path{stroke:#e8e4dc;transition:stroke .6s}
+body.light .logo-mark path{stroke:#111}
+.m-brand{display:flex;align-items:center;gap:.55rem}
+.m-brand .logo-mark{width:1.7rem}
+/* celular: home empilhada dentro da primeira seção */
+@media (max-width:768px){
+  #p1{z-index:9500}
+  #m-p1.m-hero{justify-content:flex-start;align-items:stretch;text-align:left;padding:4.6rem 1.2rem 2rem}
+  #m-p1 > :not(#ph){display:none}
+  #ph{position:static;opacity:1;visibility:visible;pointer-events:auto;padding:0;background:transparent;transition:none}
+  .ph-top{position:static;transform:none;justify-content:space-between;margin-bottom:1.2rem;font-size:.8rem}
+  .ph-lang{display:inline-block}
+  .ph-grid{display:flex;flex-direction:column;height:auto;gap:1.4rem}
+  .ph-h1{font-size:clamp(2.6rem,13vw,3.6rem)}
+  .ph-lead{font-size:1rem}
+  .ph-show{padding:.6rem;border-radius:20px}
+  .ph-panel{flex:none;height:230px;transition:height .3s}
+  .ph-panel[data-kind=phones]{height:min(70vh,430px)}
+  .ph-panel[data-kind=api],.ph-panel[data-kind=card]{height:300px}
+  .ph-panel[data-kind=iframe]{height:min(60vh,400px)}
+  .ph-phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .ph-phone{scroll-snap-align:center}
+  .ph-phones::before,.ph-phones::after{content:"";flex:1 0 0}
+  .ph-tab span{display:inline}
+  .ph-cap{font-size:.84rem}
+  .ph-in{opacity:1;transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -1260,7 +1378,7 @@ body.light .p5-sig{ color:rgba(0,0,0,.05); }
 <!-- ═══════ MOBILE ═══════ -->
 <div class="m-shell">
   <header class="m-header">
-    <div class="m-brand">Marcos Pereira</div>
+    <div class="m-brand"><svg class="logo-mark" viewBox="358 180 810 648" aria-hidden="true"><path fill="none" stroke-width="66" stroke-linecap="round" stroke-linejoin="round" d="M822 581H530C452 581 395 524 395 453C395 380 454 320 526 320C590 320 640 368 640 430V345C640 273 697 217 768 217C838 217 897 273 897 345V395C910 352 950 323 1000 323C1073 323 1132 382 1132 453C1132 524 1073 581 1000 581H952V792"/></svg><span>Marcos Pereira</span></div>
     <button class="m-burger" id="m-burger" aria-label="Menu"><span></span></button>
   </header>
 
@@ -1375,12 +1493,13 @@ body.light .p5-sig{ color:rgba(0,0,0,.05); }
 
 
 <div class="nav-logo" onclick="goTo(0)">
+  <svg class="logo-mark" viewBox="358 180 810 648" aria-hidden="true"><path fill="none" stroke-width="66" stroke-linecap="round" stroke-linejoin="round" d="M822 581H530C452 581 395 524 395 453C395 380 454 320 526 320C590 320 640 368 640 430V345C640 273 697 217 768 217C838 217 897 273 897 345V395C910 352 950 323 1000 323C1073 323 1132 382 1132 453C1132 524 1073 581 1000 581H952V792"/></svg>
   <div class="nav-logo-text">
     <span class="nav-name">Marcos Pereira</span>
     <span class="nav-sub">
-      <span data-pt="Análises" data-en="Data Analysis">Análises</span>
-      <span data-pt="Projetos" data-en="Projects">Projetos</span>
-      <span data-pt="Automações" data-en="Automations">Automações</span>
+      <span>Sites</span>
+      <span>APIs</span>
+      <span data-pt="Apps" data-en="Apps">Apps</span>
     </span>
   </div>
   <div class="nav-controls">
@@ -1398,6 +1517,36 @@ body.light .p5-sig{ color:rgba(0,0,0,.05); }
   <a id="nav2" onclick="goTo(2)" data-pt="Carreira" data-en="Career">Carreira</a>
   <a id="nav3" onclick="goTo(3)" data-pt="Projetos" data-en="Projects">Projetos</a>
   <a id="nav4" onclick="goTo(4)" data-pt="Contato" data-en="Contact">Contato</a>
+</div>
+
+<!-- ── HOME (layout L) ── -->
+<div id="ph" class="visible">
+  <div class="ph-top ph-in" style="--d:0">
+    <span class="ph-avail"><i></i><span data-pt="Agenda aberta para novos projetos" data-en="Open for new projects">Agenda aberta para novos projetos</span></span>
+    <button class="ph-lang" id="ph-lang" type="button" aria-label="Mudar idioma / Switch language">EN</button>
+  </div>
+  <div class="ph-grid">
+    <section class="ph-left">
+      <div>
+        <h1 class="ph-h1 ph-in" style="--d:1" data-pt="Faço sites,<br>APIs e apps." data-en="I build sites,<br>APIs and apps.">Faço sites,<br>APIs e apps.</h1>
+        <p class="ph-lead ph-in" style="--d:2" data-pt="Do problema ao sistema rodando: sites, APIs, dashboards, apps, bots e automações. Ao lado, exemplos reais &mdash; clique nas abas." data-en="From problem to running system: sites, APIs, dashboards, apps, bots and automations. Real examples on the right &mdash; click the tabs.">Do problema ao sistema rodando: sites, APIs, dashboards, apps, bots e automações. Ao lado, exemplos reais &mdash; clique nas abas.</p>
+      </div>
+      <div class="ph-cta ph-in" style="--d:3">
+        <a class="ph-wa" href="https://wa.me/5571996289679" target="_blank" rel="noopener"><span data-pt="Chamar no WhatsApp" data-en="Message me on WhatsApp">Chamar no WhatsApp</span><span aria-hidden="true">→</span></a>
+        <div class="ph-links">
+          <a href="mailto:marcospsp92@gmail.com">E-mail</a>
+          <a href="https://www.linkedin.com/in/marcospspereira/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/mpsp2192" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="ph-cv"><span data-pt="Currículo:" data-en="Résumé:">Currículo:</span> <a href="Completo%20-%20PT-BR.pdf" download>PT-BR</a> · <a href="Completo%20-%20ING.pdf" download>EN</a></div>
+      </div>
+    </section>
+    <section class="ph-show ph-in" style="--d:2" aria-label="Exemplos de projetos" id="ph-show">
+      <div class="ph-tabs" role="tablist" id="ph-tabs" aria-label="Tipos de projeto"></div>
+      <div class="ph-panel" id="ph-panel"></div>
+      <div class="ph-cap" id="ph-cap" aria-live="polite"></div>
+    </section>
+  </div>
 </div>
 
 <!-- ── P2: SOBRE ── z-index 1, atrás de tudo -->
@@ -1895,45 +2044,6 @@ function hidePage(el) {
 
 // ── NAVEGAÇÃO ─────────────────────────────────────────────────
 
-// P1 → P2
-function enterP2() {
-  if (busy || page !== 0) return;
-  busy = true;
-  animTo(0, 1, 800, () => {
-    showPage(p2El);
-    p1El.style.opacity = '0';
-    setTimeout(() => {
-      p1El.style.display = 'none';
-      p1El.style.opacity = '';
-      page = 1; updateUI(); busy = false;
-      p2El.querySelectorAll('.p2-skill-fill').forEach((f,i) =>
-        setTimeout(() => { f.style.width = f.dataset.w+'%'; }, i*150+200));
-    }, 650);
-  });
-}
-
-// P2 → P1
-function enterP1() {
-  if (busy || page !== 1) return;
-  busy = true;
-  p2El.querySelectorAll('.p2-skill-fill').forEach(f => {
-    f.style.transition = 'none'; f.style.width = '0%';
-  });
-  setVB(1);
-  svgEl.style.transition = 'none';
-  svgEl.style.opacity    = '1';
-  p1El.style.display     = '';
-  p1El.style.opacity     = '0';
-  p1El.getBoundingClientRect();
-  p1El.style.opacity = '1';
-  hidePage(p2El);
-  setTimeout(() => {
-    svgEl.style.transition = '';
-    animTo(1, 0, 800, () => { busy = false; });
-    page = 0; updateUI();
-  }, 650);
-}
-
 // P2 → P3
 function enterP3() {
   if (busy || page !== 1) return;
@@ -1993,113 +2103,24 @@ function enterP4fromP5() {
 function goTo(idx) {
   if (idx === page || busy) return;
   busy = true;
+  const pages = [phEl, p2El, p3El, p4El, p5El];
 
-  // ── Caso especial: SAINDO de P1 (qualquer destino) → zoom-in animado ──
-  if (page === 0 && idx !== 0) {
-    // Esconde outras páginas
-    hidePage(p2El); hidePage(p3El); hidePage(p4El); hidePage(p5El);
-
-    // Mostra a página destino ATRÁS do P1 (pré-render)
-    let destEl = null;
-    if (idx === 1) destEl = p2El;
-    else if (idx === 2) destEl = p3El;
-    else if (idx === 3) destEl = p4El;
-    else if (idx === 4) destEl = p5El;
-    showPage(destEl);
-
-    // Anima zoom-in do SVG (P1 mergulha para dentro do logo)
-    animTo(0, 1, 800, () => {
-      // Após zoom completo, esconde P1
-      p1El.style.opacity = '0';
-      setTimeout(() => {
-        p1El.style.display = 'none';
-        p1El.style.opacity = '';
-        page = idx; updateUI(); busy = false;
-
-        // Animações específicas de cada página
-        if (idx === 1) {
-          p2El.querySelectorAll('.p2-skill-fill').forEach((f, i) => {
-            f.style.transition = '';
-            setTimeout(() => { f.style.width = f.dataset.w + '%'; }, i * 150 + 200);
-          });
-        } else if (idx === 2) {
-          initTimelineDots();
-        } else if (idx === 3) {
-          activateP4();
-        }
-      }, 400);
-    });
-    return;
+  // Reseta as barras de skills do Sobre quando sai dele
+  if (page === 1) {
+    p2El.querySelectorAll('.p2-skill-fill').forEach(f => { f.style.transition = 'none'; f.style.width = '0%'; });
   }
-
-  // ── Caso especial: ENTRANDO em P1 vindo de qualquer página → zoom-out ──
-  if (idx === 0 && page !== 0) {
-    if (page === 1) { busy = false; enterP1(); return; }
-
-    // Mostra P1 com viewBox totalmente zoomado (preto)
-    setVB(1);
-    svgEl.style.transition = 'none';
-    svgEl.style.opacity    = '1';
-    p1El.style.display     = '';
-    p1El.style.opacity     = '0';
-    p1El.getBoundingClientRect();
-    p1El.style.opacity     = '1';
-
-    setTimeout(() => {
-      svgEl.style.transition = '';
-      animTo(1, 0, 1000, () => { busy = false; });
-      // Esconde a página anterior depois que P1 já está visível
-      hidePage(p2El); hidePage(p3El); hidePage(p4El); hidePage(p5El);
-    }, 650);
-
-    page = 0; updateUI();
-    return;
-  }
-
-  // ── Casos restantes: navegação entre P2/P3/P4/P5 (sem P1 envolvida) ──
-
-  // Reseta skill bars do P2 quando sai dele
-  if (page === 1 && idx !== 1) {
-    p2El.querySelectorAll('.p2-skill-fill').forEach(f => {
-      f.style.transition = 'none';
-      f.style.width = '0%';
-    });
-  }
-
-  // Esconde a página atual
-  if (page === 1) hidePage(p2El);
-  else if (page === 2) hidePage(p3El);
-  else if (page === 3) hidePage(p4El);
-  else if (page === 4) hidePage(p5El);
-
-  // Mostra a página destino
-  if (idx === 1) {
-    showPage(p2El);
-    setTimeout(() => {
-      page = 1; updateUI(); busy = false;
+  hidePage(pages[page]);
+  showPage(pages[idx]);
+  setTimeout(() => {
+    page = idx; updateUI(); busy = false;
+    if (idx === 1) {
       p2El.querySelectorAll('.p2-skill-fill').forEach((f, i) => {
         f.style.transition = '';
         setTimeout(() => { f.style.width = f.dataset.w + '%'; }, i * 150 + 200);
       });
-    }, 650);
-  } else if (idx === 2) {
-    showPage(p3El);
-    setTimeout(() => {
-      page = 2; updateUI(); busy = false;
-      initTimelineDots();
-    }, 650);
-  } else if (idx === 3) {
-    showPage(p4El);
-    setTimeout(() => {
-      page = 3; updateUI(); busy = false;
-      activateP4();
-    }, 650);
-  } else if (idx === 4) {
-    showPage(p5El);
-    setTimeout(() => {
-      page = 4; updateUI(); busy = false;
-    }, 650);
-  }
+    } else if (idx === 2) initTimelineDots();
+    else if (idx === 3) activateP4();
+  }, 650);
 }
 
 
@@ -2129,9 +2150,9 @@ window.addEventListener('wheel', e => {
     return;
   }
   if (busy) return;
-  if (page === 0 && e.deltaY > 0) enterP2();
+  if (page === 0 && e.deltaY > 0) goTo(1);
   else if (page === 1 && e.deltaY > 0) enterP3();
-  else if (page === 1 && e.deltaY < 0) enterP1();
+  else if (page === 1 && e.deltaY < 0) goTo(0);
   else if (page === 4 && e.deltaY < 0) enterP4fromP5();
 }, { passive: false });
 
@@ -2158,6 +2179,9 @@ function setLang(l) {
     if (v.includes('<')) el.innerHTML = v; else el.textContent = v;
   });
   syncFipedash();
+  if (typeof refreshShowcase === 'function') refreshShowcase();
+  const pl = document.getElementById('ph-lang'); if (pl) pl.textContent = l === 'pt' ? 'EN' : 'PT';
+  document.querySelectorAll('.m-lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
 }
 
 // FIPEdash embutido: segue o idioma e o tema do site
@@ -2166,10 +2190,12 @@ function fipedashQuery() { return `?lang=${lang}&tema=${typeof theme === 'undefi
 function syncFipedash() {
   const a = document.querySelector('.p4-frame-fullscreen');
   if (a && a.href.startsWith(FIPEDASH)) a.href = FIPEDASH + '/' + fipedashQuery();
-  const f = document.querySelector('#p4 iframe.p4-iframe');
-  if (f && f.src && f.src.startsWith(FIPEDASH)) {
-    f.contentWindow.postMessage({fipedash: {lang, tema: typeof theme === 'undefined' ? 'dark' : theme}}, FIPEDASH);
-  }
+  document.querySelectorAll('a[data-fpd]').forEach(x => { x.href = FIPEDASH + '/' + fipedashQuery(); });
+  document.querySelectorAll('iframe.p4-iframe, iframe.ph-fpd').forEach(f => {
+    if (f.src && f.src.startsWith(FIPEDASH) && f.contentWindow) {
+      f.contentWindow.postMessage({fipedash: {lang, tema: typeof theme === 'undefined' ? 'dark' : theme}}, FIPEDASH);
+    }
+  });
 }
 
 // ── TEMA ──────────────────────────────────────────────────────
@@ -2589,10 +2615,297 @@ initP3Arrows();
   }
 })();
 
+// ════════════════════════════════════════════════════════════
+// HOME (layout L): intro "MP" → vitrine por tipo de projeto
+// ════════════════════════════════════════════════════════════
+const phEl = document.getElementById('ph');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobileMQ = window.matchMedia('(max-width: 768px)');
+
+// No celular a home entra dentro da 1ª seção (m-p1); no desktop é uma tela fixa
+function placeHome() {
+  const host = mobileMQ.matches ? document.getElementById('m-p1') : document.body;
+  if (phEl.parentNode !== host) host.appendChild(phEl);
+}
+placeHome();
+mobileMQ.addEventListener('change', placeHome);
+
+function applyTheme(t) {
+  theme = t;
+  document.body.classList.toggle('light', t === 'light');
+  syncFipedash();
+}
+
+// ── Intro ────────────────────────────────────────────────────
+let introDone = false, introTimer = null;
+busy = true;                       // trava a navegação até a intro acabar
+function endIntro(skip) {
+  if (introDone) return;
+  introDone = true;
+  clearTimeout(introTimer);
+  const finish = () => {
+    applyTheme('light');           // a home nasce branca; o P1 continua escuro por baixo do fade
+    document.body.classList.add('home-in');
+    p1El.style.opacity = '0';
+    setTimeout(() => {
+      p1El.style.display = 'none';
+      p1El.style.opacity = '';
+      page = 0; updateUI(); busy = false;
+    }, reduceMotion ? 50 : 650);
+  };
+  if (reduceMotion || skip) finish(); else animTo(0, 1, 900, finish);
+}
+function startIntro() {
+  if (introDone || introTimer) return;
+  introTimer = setTimeout(() => endIntro(false), reduceMotion ? 700 : 1900);
+}
+['click', 'wheel', 'touchstart', 'keydown'].forEach(ev =>
+  window.addEventListener(ev, () => endIntro(true), { passive: true, once: false }));
+setTimeout(startIntro, 3500);      // garante que a intro sempre termina, mesmo sem fontes
+
+// ── Vitrine ──────────────────────────────────────────────────
+const ICON = {
+  site: '<path d="M3 5h18v14H3zM3 9h18"/><circle cx="6" cy="7" r=".4"/>',
+  api: '<path d="M8 6 3 12l5 6M16 6l5 6-5 6M14 4l-4 16"/>',
+  dash: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+  app: '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>',
+  bot: '<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16h6"/>',
+};
+const FPD_API = 'https://fipedash.mpp21.com';
+const GRANA_LEG = { pt: 'App de finanças pessoais (PWA) · dados ilustrativos', en: 'Personal-finance app (PWA) · illustrative data' };
+const SHOW = [
+  { id: 'site', icon: 'site', label: { pt: 'Site', en: 'Site' }, items: [
+    { kind: 'shot', bg: '#080808', src: 'assets/site-sobre.webp', alt: { pt: 'Captura do site mpp21.com', en: 'Screenshot of mpp21.com' },
+      title: { pt: 'mpp21.com', en: 'mpp21.com' },
+      legend: { pt: 'este site: HTML, CSS e JavaScript sem framework, bilíngue e com tema claro/escuro.', en: 'this site: plain HTML, CSS and JavaScript, bilingual with light/dark theme.' } },
+  ]},
+  { id: 'api', icon: 'api', label: { pt: 'API', en: 'API' }, items: [
+    { kind: 'api', path: '/api/painel?tipo=roubo', pick: 'kpis', pill: { pt: 'Painel', en: 'Dashboard' },
+      title: { pt: 'API do FIPEdash', en: 'FIPEdash API' },
+      legend: { pt: 'FastAPI + SQLite: totais, série mensal, marcas e valor FIPE em JSON.', en: 'FastAPI + SQLite: totals, monthly series, brands and FIPE values as JSON.' } },
+    { kind: 'api', path: '/saude', pick: null, pill: { pt: 'Saúde', en: 'Health' },
+      title: { pt: 'Verificação de saúde', en: 'Health check' },
+      legend: { pt: 'rota simples que diz se o serviço e o banco estão de pé.', en: 'simple route that tells whether the service and database are up.' } },
+  ]},
+  { id: 'dash', icon: 'dash', label: { pt: 'Dashboard', en: 'Dashboard' }, items: [
+    { kind: 'iframe', pill: { pt: 'Ao vivo', en: 'Live' }, title: 'FIPEdash',
+      legend: { pt: 'roubos e furtos de veículos em SP (SSP-SP × tabela FIPE), ao vivo.', en: 'vehicle thefts in São Paulo (SSP-SP × FIPE table), live.' }, fpd: true },
+    { kind: 'shot', cover: true, src: 'assets/fipedash-mapa.webp', pill: { pt: 'Mapa', en: 'Map' }, alt: { pt: 'FIPEdash: mapa por município', en: 'FIPEdash: map by city' },
+      title: { pt: 'Mapa por município', en: 'Map by city' }, legend: { pt: 'ocorrências por cidade sobre a malha oficial do IBGE.', en: 'incidents by city over the official IBGE map.' }, fpd: true },
+    { kind: 'shot', cover: true, src: 'assets/fipedash-modelos.webp', pill: { pt: 'Modelos × FIPE', en: 'Models × FIPE' }, alt: { pt: 'FIPEdash: modelos e valor FIPE', en: 'FIPEdash: models and FIPE value' },
+      title: { pt: 'Modelos × valor FIPE', en: 'Models × FIPE value' }, legend: { pt: 'cruzamento de duas bases públicas.', en: 'cross-referencing two public datasets.' }, fpd: true },
+  ]},
+  { id: 'app', icon: 'app', label: { pt: 'Software', en: 'Software' }, items: [
+    { kind: 'phones', srcs: ['inicio', 'lancamentos', 'cartoes'], pill: { pt: 'Celular', en: 'Phone' }, title: 'Grana', legend: GRANA_LEG,
+      alt: { pt: 'Telas do app Grana no celular', en: 'Grana app screens on a phone' } },
+    { kind: 'shot', src: 'assets/grana-desktop-inicio.webp', pill: { pt: 'Computador', en: 'Desktop' }, title: 'Grana', legend: GRANA_LEG,
+      alt: { pt: 'Grana no computador: início', en: 'Grana on desktop: home' } },
+    { kind: 'shot', src: 'assets/grana-desktop-lancamentos.webp', pill: { pt: 'Lançamentos', en: 'Entries' }, title: 'Grana', legend: GRANA_LEG,
+      alt: { pt: 'Grana no computador: lançamentos', en: 'Grana on desktop: entries' } },
+  ]},
+  { id: 'bots', icon: 'bot', label: { pt: 'Automação', en: 'Automation' }, items: [
+    { kind: 'card', pill: 'VBA', title: { pt: 'Macros em VBA', en: 'VBA macros' },
+      text: { pt: 'Macros que automatizam processos repetitivos no Excel, Outlook, Word e PowerPoint.', en: 'Macros that automate repetitive work in Excel, Outlook, Word and PowerPoint.' },
+      tags: ['Excel', 'VBA', 'Office'], link: 'https://github.com/mpsp2192/VBA-Coding', cta: { pt: 'Ver no GitHub', en: 'View on GitHub' },
+      legend: { pt: 'repositório VBA-Coding.', en: 'VBA-Coding repository.' } },
+    { kind: 'card', pill: 'Python', title: { pt: 'Scripts em Python', en: 'Python scripts' },
+      text: { pt: 'Scripts para coleta, tratamento e automação de dados: da fonte pública ao arquivo pronto.', en: 'Scripts for data collection, cleaning and automation: from public source to ready-made file.' },
+      tags: ['Python', 'Pandas', 'ETL'], link: 'https://github.com/mpsp2192/Python', cta: { pt: 'Ver no GitHub', en: 'View on GitHub' },
+      legend: { pt: 'repositório Python.', en: 'Python repository.' } },
+  ]},
+];
+
+const tabsEl = document.getElementById('ph-tabs');
+const panelEl = document.getElementById('ph-panel');
+const capEl = document.getElementById('ph-cap');
+const T = o => (o && typeof o === 'object') ? (o[lang] || o.pt) : o;
+const built = new Map();
+let curTab = 0, curItem = 0;
+
+function mk(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+// texto bilíngue que o setLang() global também troca
+function bi(tag, cls, o) {
+  const e = mk(tag, cls, T(o));
+  if (typeof o === 'object') { e.dataset.pt = o.pt; e.dataset.en = o.en; }
+  return e;
+}
+// skeleton: some quando o conteúdo carrega (ou falha)
+function whenLoaded(box, el, evt) {
+  box.classList.add('sk');
+  const done = () => { box.classList.remove('sk'); el.classList.add('ok'); };
+  el.addEventListener(evt || 'load', done, { once: true });
+  el.addEventListener('error', () => box.classList.remove('sk'), { once: true });
+  if (el.complete && el.naturalWidth) done();
+}
+
+function buildItem(t, i) {
+  const it = SHOW[t].items[i];
+  const wrap = mk('div', 'ph-item');
+  wrap.id = `ph-it-${t}-${i}`;
+  wrap.setAttribute('role', 'tabpanel');
+  wrap.setAttribute('aria-labelledby', `ph-tab-${t}`);
+  wrap.inert = true;
+  wrap.loadNow = () => {};
+  if (it.kind === 'shot') {
+    const box = mk('div', 'ph-media' + (it.cover ? ' shot' : ''));
+    if (it.bg) box.style.background = it.bg;
+    const img = mk('img'); img.alt = T(it.alt); img.decoding = 'async';
+    img.dataset.altPt = it.alt.pt; img.dataset.altEn = it.alt.en;
+    box.appendChild(img); wrap.appendChild(box);
+    wrap.loadNow = () => { if (!img.src) { whenLoaded(box, img); img.src = it.src; } };
+  } else if (it.kind === 'iframe') {
+    const box = mk('div', 'ph-media');
+    const f = mk('iframe', 'ph-fpd'); f.title = 'FIPEdash'; f.loading = 'lazy'; f.allowFullscreen = true;
+    box.appendChild(f); wrap.appendChild(box);
+    wrap.loadNow = () => {
+      if (f.src) return;
+      whenLoaded(box, f); f.src = FPD_API + '/' + fipedashQuery();
+      // se o painel não responder em 10 s, mostra a captura em vez de uma caixa vazia
+      setTimeout(() => {
+        if (f.classList.contains('ok')) return;
+        f.remove(); box.classList.remove('sk');
+        const img = mk('img', 'ok'); img.src = 'assets/fipedash-geral.webp'; img.alt = 'FIPEdash';
+        box.classList.add('shot'); box.appendChild(img);
+      }, 10000);
+    };
+  } else if (it.kind === 'phones') {
+    const box = mk('div', 'ph-phones');
+    it.srcs.forEach(n => {
+      const ph = mk('div', 'ph-phone sk'); const img = mk('img'); img.alt = T(it.alt); img.dataset.src = `assets/grana-celular-${n}.webp`;
+      ph.appendChild(img); box.appendChild(ph);
+    });
+    wrap.appendChild(box);
+    wrap.loadNow = () => box.querySelectorAll('img').forEach(img => {
+      if (!img.src) { whenLoaded(img.parentNode, img); img.src = img.dataset.src; }
+    });
+  } else if (it.kind === 'card') {
+    const c = mk('div', 'ph-card');
+    c.appendChild(bi('h3', '', it.title)); c.appendChild(bi('p', '', it.text));
+    const tg = mk('div', 'ph-tags'); it.tags.forEach(x => tg.appendChild(mk('span', '', x))); c.appendChild(tg);
+    wrap.appendChild(c);
+  } else if (it.kind === 'api') {
+    const box = mk('div', 'ph-api sk');
+    const req = mk('div', 'req', `<b>GET</b> ${FPD_API}${it.path}`);
+    const pre = mk('pre'); pre.textContent = '…';
+    const note = mk('small', '');
+    box.append(req, pre, note); wrap.appendChild(box);
+    let loading = false, ok = false;
+    wrap.loadNow = () => {
+      if (loading || ok) return;
+      loading = true; box.classList.add('sk');
+      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 8000);
+      fetch(FPD_API + it.path, { signal: ctl.signal, headers: { Accept: 'application/json' } })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(j => {
+          ok = true;
+          let v = it.pick ? j[it.pick] : j;
+          pre.textContent = JSON.stringify(v, null, 2);
+          note.textContent = ''; note.dataset.pt = note.dataset.en = '';
+          note.append(document.createTextNode(lang === 'pt' ? 'Resposta real, buscada agora (trecho).' : 'Real response, fetched just now (excerpt).'));
+        })
+        .catch(() => {
+          pre.textContent = '// …';
+          const o = { pt: 'Não consegui buscar a resposta agora. Use "Abrir" para ver a chamada real no navegador.', en: 'Could not fetch the response right now. Use "Open" to see the real call in your browser.' };
+          note.textContent = o[lang]; note.dataset.pt = o.pt; note.dataset.en = o.en;
+        })
+        .finally(() => { clearTimeout(to); loading = false; box.classList.remove('sk'); });
+    };
+  }
+  panelEl.appendChild(wrap);
+  built.set(`${t}-${i}`, wrap);
+  return wrap;
+}
+
+function showItem(t, i, focusTab) {
+  curTab = t; curItem = i;
+  [...tabsEl.children].forEach((b, k) => {
+    b.setAttribute('aria-selected', k === t ? 'true' : 'false');
+    b.tabIndex = k === t ? 0 : -1;
+  });
+  panelEl.dataset.kind = SHOW[t].items[i].kind;
+  built.forEach((w, key) => { w.classList.remove('on'); w.inert = true; });
+  const w = built.get(`${t}-${i}`) || buildItem(t, i);
+  w.inert = false;
+  w.loadNow();
+  requestAnimationFrame(() => w.classList.add('on'));
+  renderCap();
+  if (focusTab) tabsEl.children[t].focus();
+  // pré-carrega a próxima imagem em tempo ocioso
+}
+
+function renderCap() {
+  const tab = SHOW[curTab], it = tab.items[curItem];
+  capEl.textContent = '';
+  const left = mk('div', '');
+  const b = bi('b', '', it.title); left.appendChild(b);
+  left.appendChild(document.createTextNode(' — ')); left.appendChild(bi('span', '', it.legend));
+  capEl.appendChild(left);
+  const right = mk('div', 'ph-pills');
+  if (tab.items.length > 1) tab.items.forEach((x, k) => {
+    const p = mk('button', 'ph-pill'); p.type = 'button';
+    p.textContent = T(x.pill); p.dataset.pt = typeof x.pill === 'object' ? x.pill.pt : x.pill; p.dataset.en = typeof x.pill === 'object' ? x.pill.en : x.pill;
+    p.setAttribute('aria-current', k === curItem ? 'true' : 'false');
+    p.addEventListener('click', () => showItem(curTab, k));
+    right.appendChild(p);
+  });
+  let href = it.link, cta = it.cta;
+  if (it.fpd) { href = FPD_API + '/' + fipedashQuery(); cta = { pt: 'Abrir ao vivo', en: 'Open live' }; }
+  if (it.kind === 'api') { href = FPD_API + it.path; cta = { pt: 'Abrir', en: 'Open' }; }
+  if (href) {
+    const a = mk('a', 'ph-open'); a.href = href; a.target = '_blank'; a.rel = 'noopener';
+    a.append(bi('span', '', cta), document.createTextNode(' ↗'));
+    if (it.fpd) a.dataset.fpd = '1';
+    right.appendChild(a);
+  }
+  capEl.appendChild(right);
+}
+
+function initShowcase() {
+  SHOW.forEach((tab, t) => {
+    const b = mk('button', 'ph-tab'); b.type = 'button'; b.id = `ph-tab-${t}`;
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', 'false'); b.tabIndex = -1;
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[tab.icon]}</svg>`;
+    b.appendChild(bi('span', '', tab.label));
+    b.appendChild(mk('b', '', String(tab.items.length)));
+    b.title = tab.items.length + (lang === 'pt' ? (tab.items.length > 1 ? ' exemplos' : ' exemplo') : (tab.items.length > 1 ? ' examples' : ' example'));
+    b.addEventListener('click', () => showItem(t, 0));
+    b.addEventListener('keydown', e => {
+      const n = SHOW.length; let k = null;
+      if (e.key === 'ArrowRight') k = (t + 1) % n; else if (e.key === 'ArrowLeft') k = (t + n - 1) % n;
+      else if (e.key === 'Home') k = 0; else if (e.key === 'End') k = n - 1;
+      if (k !== null) { e.preventDefault(); showItem(k, 0, true); }
+    });
+    tabsEl.appendChild(b);
+  });
+  showItem(0, 0);
+  // pré-carrega as demais imagens quando o navegador estiver ocioso
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 2500));
+  idle(() => SHOW.forEach((tab, t) => tab.items.forEach((it, i) => {
+    if (it.kind === 'shot' || it.kind === 'phones') { const w = built.get(`${t}-${i}`) || buildItem(t, i); w.loadNow(); }
+  })));
+}
+// troca de idioma: refaz legenda e textos dinâmicos da vitrine
+function refreshShowcase() {
+  if (!tabsEl.children.length) return;
+  renderCap();
+  built.forEach(w => w.querySelectorAll('img[data-alt-pt]').forEach(i => { i.alt = i.dataset['alt' + (lang === 'pt' ? 'Pt' : 'En')]; }));
+  [...tabsEl.children].forEach((b, k) => {
+    const n = SHOW[k].items.length;
+    b.title = n + (lang === 'pt' ? (n > 1 ? ' exemplos' : ' exemplo') : (n > 1 ? ' examples' : ' example'));
+  });
+}
+document.getElementById('ph-lang').addEventListener('click', () => {
+  const l = lang === 'pt' ? 'en' : 'pt'; setLang(l);
+  document.querySelectorAll('.m-lang-btn').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  document.getElementById('ph-lang').textContent = l === 'pt' ? 'EN' : 'PT';
+});
+initShowcase();
+
 document.fonts.ready.then(() => {
   svgEl.style.transition = 'opacity .4s ease';
   svgEl.style.opacity    = '1';
   initTimelineDots();
+  startIntro();
 });
 </script>
 </body>
