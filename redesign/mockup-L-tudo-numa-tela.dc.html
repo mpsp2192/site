@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>L · Tudo numa tela</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#111}a:hover{color:#e11d48}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #111; background: #fff; min-height: 900px; box-sizing: border-box; padding: 28px 40px; display: flex; flex-direction: column; gap: 28px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px">
+  <b style="font-size: 18px">Marcos Pereira</b>
+  <span style="display: inline-flex; align-items: center; gap: 8px; color: #444"><span style="width: 8px; height: 8px; border-radius: 50%; background: #16a34a"></span>Agenda aberta para novos projetos · <a href="#" style="text-decoration: none">EN</a></span>
+</header>
+
+<main style="flex: 1; display: flex; flex-wrap: wrap; gap: 40px; align-items: stretch">
+  <section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+    <div>
+      <h1 style="margin: 0; font-size: 76px; line-height: .98; font-weight: 800; letter-spacing: -.045em">Faço sites,<br>APIs e apps.</h1>
+      <p style="margin: 24px 0 0; font-size: 20px; line-height: 1.5; color: #444; max-width: 440px">Do problema ao sistema rodando. Ao lado, um projeto real meu — clique nas abas.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; max-width: 440px">
+      <a href="https://wa.me/5571996289679" style="background: {{accent}}; color: #fff; text-decoration: none; border-radius: 16px; padding: 20px 24px; font-size: 19px; font-weight: 700; display: flex; justify-content: space-between">Chamar no WhatsApp <span>→</span></a>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; font-size: 15px; font-weight: 500">
+        <a href="mailto:marcospsp92@gmail.com" style="text-decoration: none; text-align: center; border: 1.5px solid #111; border-radius: 14px; padding: 14px 8px">E-mail</a>
+        <a href="https://www.linkedin.com/in/marcospspereira/" style="text-decoration: none; text-align: center; border: 1.5px solid #111; border-radius: 14px; padding: 14px 8px">LinkedIn</a>
+        <a href="https://github.com/mpsp2192" style="text-decoration: none; text-align: center; border: 1.5px solid #111; border-radius: 14px; padding: 14px 8px">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section style="flex: 999 1 640px; min-width: 0; background: #f4f4f5; border-radius: 28px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+      <div role="tablist" style="display: flex; flex-wrap: wrap; gap: 4px; background: #fff; border-radius: 999px; padding: 4px">
+        <sc-for list="{{abas}}" as="a" hint-placeholder-count="4">
+          <sc-if value="{{a.sel}}" hint-placeholder-val="{{ false }}"><button type="button" role="tab" aria-selected="true" onClick="{{a.pick}}" style="font: inherit; font-size: 15px; font-weight: 700; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; background: #111; color: #fff">{{a.rotulo}}</button></sc-if>
+          <sc-if value="{{a.nao}}" hint-placeholder-val="{{ true }}"><button type="button" role="tab" aria-selected="false" onClick="{{a.pick}}" style="font: inherit; font-size: 15px; font-weight: 700; border: 0; border-radius: 999px; padding: 10px 18px; cursor: pointer; background: transparent; color: #444">{{a.rotulo}}</button></sc-if>
+        </sc-for>
+      </div>
+      <a href="{{atual.link}}" style="font-size: 15px; font-weight: 700; text-decoration: none">{{atual.cta}} ↗</a>
+    </div>
+    <sc-if value="{{atual.temImagem}}" hint-placeholder-val="{{ true }}">
+      <img src="{{atual.img}}" alt="{{atual.titulo}}" style="display: block; width: 100%; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,.10); background: #fff">
+    </sc-if>
+    <sc-if value="{{atual.semImagem}}" hint-placeholder-val="{{ false }}">
+      <div style="flex: 1; min-height: 380px; background: #fff; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px">
+        <p style="margin: 0; font-size: 44px; font-weight: 800; letter-spacing: -.03em">{{atual.titulo}}</p>
+        <p style="margin: 0; font-size: 19px; color: #444; max-width: 560px">{{atual.texto}}</p>
+      </div>
+    </sc-if>
+    <p style="margin: 0; font-size: 16px; color: #444"><b style="color: #111">{{atual.titulo}}</b> — {{atual.legenda}}</p>
+  </section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#e11d48","options":["#e11d48","#2346ff","#047857","#111111"]},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { aba: 0 }; }
+  renderVals() {
+    const itens = [
+      { rotulo: 'Painel', titulo: 'FIPEdash', legenda: 'painel web ao vivo, 1,6 mi registros da SSP-SP.', img: '/_blob/61101228e2b2e3b1d3976a49c7f90e1f', link: 'https://fipedash.mpp21.com', cta: 'Abrir ao vivo' },
+      { rotulo: 'Mapa', titulo: 'Mapa por município', legenda: '645 cidades com a malha oficial do IBGE.', img: '/_blob/3d47ad78188d01ca7e7c33c3387e2c78', link: 'https://fipedash.mpp21.com', cta: 'Abrir ao vivo' },
+      { rotulo: 'API + FIPE', titulo: 'Modelos × valor FIPE', legenda: 'API própria cruzando duas bases públicas.', img: '/_blob/cbccfd2d9aa96e0d42e3fe32665e3147', link: 'https://fipedash.mpp21.com', cta: 'Abrir ao vivo' },
+      { rotulo: 'Automação', titulo: 'Macros e scripts', legenda: 'VBA e Python que tiram horas de trabalho manual.', texto: 'Excel, Outlook, Word e PowerPoint no automático; coleta e tratamento de dados em Python.', img: '', link: 'https://github.com/mpsp2192', cta: 'Ver no GitHub' },
+    ];
+    const ativo = this.state.aba;
+    const accent = this.props.accent ?? '#e11d48';
+    const atual = itens[ativo];
+    return {
+      accent,
+      abas: itens.map((it, i) => ({ rotulo: it.rotulo, sel: i === ativo, nao: i !== ativo, pick: () => this.setState({ aba: i }) })),
+      atual: { ...atual, temImagem: !!atual.img, semImagem: !atual.img, texto: atual.texto || '' },
+    };
+  }
+}
+</script>
+</body>
+</html>
